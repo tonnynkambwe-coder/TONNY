@@ -1,0 +1,228 @@
+/* =========================================================
+   MADDO DAIRIES 
+   ========================================================= */
+
+/* BRAND COLOURS: defined once and reused throughout */
+:root {
+  --primary: #176b4a;
+  --primary-dark: #0d4933;
+  --accent: #e5a83b;
+  --light: #f5f7f1;
+  --white: #ffffff;
+  --dark: #17251e;
+  --muted: #66736b;
+  --border: #dce5dc;
+  --shadow: 0 16px 40px rgba(20, 54, 37, 0.10);
+}
+
+/* GENERAL PAGE SETTINGS */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 95px; }
+body {
+  margin: 0;
+  color: var(--dark);
+  background: var(--white);
+  font-family: "DM Sans", Arial, sans-serif;
+  line-height: 1.7;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.section { padding: 88px max(6vw, 22px); }
+.section-heading { max-width: 700px; margin: 0 auto 42px; text-align: center; }
+.section-heading h2, .about-copy h2 {
+  margin: 8px 0 12px;
+  font: 700 clamp(2rem, 4vw, 3.2rem)/1.15 "Playfair Display", Georgia, serif;
+  letter-spacing: -1px;
+}
+h1, h2, h3 { color: var(--dark); }
+h2 em, h1 em { color: var(--primary); font-style: normal; }
+.section-heading p { color: var(--muted); margin: 0; }
+.section-kicker, .eyebrow {
+  color: var(--primary);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .19em;
+}
+.lead { font-size: 1.12rem; color: #34483b; }
+
+/* TASK 1: HORIZONTAL STICKY NAVIGATION AND DROPDOWN */
+.site-header {
+  position: sticky; /* Keeps the header at the top while scrolling. */
+  top: 0;
+  z-index: 1000; /* Places the header above the page content. */
+  min-height: 82px;
+  padding: 12px 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid rgba(23, 107, 74, .10);
+  box-shadow: 0 4px 18px rgba(20, 54, 37, .05);
+}
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex-shrink: 0; }
+.brand-mark {
+  width: 45px; height: 45px; display: grid; place-items: center;
+  border-radius: 50% 50% 50% 12%; background: var(--primary);
+  color: var(--white); font: 800 1.5rem "Playfair Display", Georgia, serif;
+}
+.brand-name { display: flex; flex-direction: column; color: var(--dark); font-size: 1rem; font-weight: 700; line-height: 1.1; letter-spacing: .08em; }
+.brand-name strong { color: var(--primary); }
+.brand-name small { margin-top: 5px; color: var(--muted); font-size: .48rem; letter-spacing: .17em; }
+.nav-list, .dropdown { list-style: none; margin: 0; padding: 0; }
+.nav-list { display: flex; align-items: center; gap: 5px; }
+.nav-list > li { position: relative; }
+.nav-list > li > a {
+  display: block; padding: 12px 14px; border-radius: 7px;
+  color: #34483b; text-decoration: none; font-size: .9rem; font-weight: 600;
+  transition: color .25s ease, background .25s ease;
+}
+.nav-list > li > a:hover, .nav-list > li > a.active { color: var(--primary); background: #eaf3ed; }
+.chevron { font-size: .75rem; }
+.dropdown {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 205px;
+  padding: 8px; background: var(--white); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: var(--shadow);
+}
+.has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { display: block; }
+.dropdown a { display: block; padding: 10px 12px; color: var(--dark); text-decoration: none; font-size: .86rem; border-bottom: 1px solid var(--border); }
+.dropdown li:last-child a { border-bottom: 0; }
+.dropdown a:hover { color: var(--primary); background: var(--light); border-radius: 5px; }
+
+/* TASK 2: HERO, FLEXBOX ABOUT, GRID PRODUCT CARDS AND FOOTER */
+.hero {
+  min-height: 72vh; position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 90px 22px;
+  background: linear-gradient(120deg, rgba(7, 35, 23, .88), rgba(13, 73, 51, .67)),
+              url("image/maddodairies.jpg") center 54% / cover no-repeat;
+}
+.hero-content { max-width: 790px; color: var(--white); }
+.light-eyebrow { color: #f2c66e; }
+.hero h1 { margin: 16px 0; color: var(--white); font: 800 clamp(3rem, 7vw, 5.7rem)/1.02 "Playfair Display", Georgia, serif; letter-spacing: -2px; }
+.hero h1 em { color: #f2c66e; }
+.hero-copy { max-width: 610px; margin: 0 auto 30px; color: rgba(255,255,255,.88); font-size: 1.08rem; }
+.button { display: inline-flex; align-items: center; gap: 18px; padding: 14px 23px; border-radius: 999px; text-decoration: none; font-weight: 700; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+.button-primary { background: var(--accent); color: #2d281a; box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+.button-primary:hover { transform: translateY(-3px); background: #f2bd59; box-shadow: 0 12px 25px rgba(0,0,0,.22); }
+.hero-note { position: absolute; bottom: 25px; color: rgba(255,255,255,.8); font-size: .78rem; letter-spacing: .12em; }
+.note-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); }
+
+.about-section { background: var(--white); }
+.about-layout { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 8%; }
+.about-copy { flex: 1 1 52%; }
+.about-copy p { color: var(--muted); }
+.text-link { display: inline-flex; gap: 14px; margin-top: 12px; color: var(--primary); text-decoration: none; font-weight: 700; border-bottom: 1px solid var(--accent); }
+.about-image-wrap { flex: 1 1 48%; position: relative; }
+.about-image-wrap > img { width: 100%; min-height: 320px; object-fit: cover; border-radius: 18px 18px 70px 18px; box-shadow: var(--shadow); }
+.image-stamp { position: absolute; right: -18px; bottom: 22px; width: 112px; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 5px solid var(--white); border-radius: 50%; background: var(--accent); color: var(--dark); text-align: center; }
+.image-stamp strong { font: 800 1.65rem "Playfair Display", Georgia, serif; }
+.image-stamp span { font-size: .56rem; font-weight: 800; line-height: 1.2; letter-spacing: .1em; }
+
+.products-section { background: var(--light); }
+.product-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.product-card { overflow: hidden; background: var(--white); border: 1px solid #e0e8df; border-top: 4px solid var(--accent); border-radius: 14px; box-shadow: 0 8px 25px rgba(20,54,37,.06); transition: transform .3s ease, box-shadow .3s ease; }
+.product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+.product-card > img { width: 100%; height: 175px; object-fit: cover; background: #eaf3ed; }
+.card-body { padding: 22px; }
+.card-number { color: var(--primary); font-size: .62rem; font-weight: 800; letter-spacing: .13em; }
+.card-body h3 { margin: 7px 0; font: 700 1.35rem "Playfair Display", Georgia, serif; }
+.card-body p { min-height: 82px; margin: 0 0 15px; color: var(--muted); font-size: .88rem; }
+.card-body a { color: var(--primary); text-decoration: none; font-size: .85rem; font-weight: 700; }
+.card-body a span { margin-left: 8px; }
+
+/* TASK 3: READABLE AND RESPONSIVE PRICE TABLE */
+.prices-section { background: var(--white); }
+.table-scroll { max-width: 1050px; margin: 0 auto; overflow-x: auto; border-radius: 12px 12px 0 0; box-shadow: var(--shadow); }
+.price-table { width: 100%; min-width: 720px; border-collapse: collapse; background: var(--white); }
+.price-table caption { padding: 17px; background: #eaf3ed; color: var(--primary-dark); text-align: left; font-weight: 700; }
+.price-table th, .price-table td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+.price-table thead { background: var(--primary); color: var(--white); }
+.price-table th { text-transform: uppercase; font-size: .75rem; letter-spacing: .09em; }
+.price-table tbody tr:nth-child(even) { background: #f5f8f4; } /* Zebra striping */
+.price-table tbody tr:hover { background: #fff2d8; }
+.price-table .price-cell { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.price-table tfoot { background: #eaf3ed; color: var(--primary-dark); font-size: .83rem; font-weight: 600; }
+.table-note { max-width: 1050px; margin: 13px auto 0; color: var(--muted); font-size: .78rem; }
+
+/* TASK 4: CONTACT FORM, FOCUS AND VALIDATION */
+.contact-section { background: #edf3ed; }
+.contact-form { max-width: 760px; margin: 0 auto; padding: 34px; background: var(--white); border: 1px solid #e1e9e0; border-radius: 16px; box-shadow: var(--shadow); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.form-field { min-width: 0; border: 0; padding: 0; margin: 0; }
+.full-field { grid-column: 1 / -1; }
+.form-field > label, .form-field legend { display: block; margin-bottom: 7px; color: var(--dark); font-size: .86rem; font-weight: 700; }
+.form-field input:not([type="radio"]):not([type="checkbox"]), .form-field select, .form-field textarea {
+  width: 100%; padding: 13px 14px; border: 1px solid #cbd8ce; border-radius: 7px;
+  background: #fff; color: var(--dark); font: inherit; font-size: .9rem; transition: border .2s ease, box-shadow .2s ease;
+}
+.form-field textarea { resize: vertical; min-height: 125px; }
+.form-field input::placeholder, .form-field textarea::placeholder { color: #929d95; font-style: italic; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  outline: 3px solid rgba(229,168,59,.28); outline-offset: 1px; border-color: var(--primary);
+}
+/* Only show invalid styling after the user has entered a value. */
+.form-field input:required:not(:placeholder-shown):invalid { border: 2px solid #c93636; background: #fffafa; }
+.radio-row { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+.choice { display: inline-flex; align-items: center; gap: 8px; color: #425148; font-size: .9rem; font-weight: 500; }
+.choice input { accent-color: var(--primary); width: 17px; height: 17px; }
+.consent { margin-top: 2px; }
+.submit-button { width: 100%; margin-top: 24px; padding: 15px 20px; border: 0; border-radius: 8px; background: var(--primary); color: var(--white); font: 700 1rem "DM Sans", Arial, sans-serif; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.submit-button:hover { background: var(--primary-dark); transform: translateY(-2px); }
+.submit-button span { margin-left: 10px; }
+.form-small { margin: 12px 0 0; color: var(--muted); font-size: .75rem; }
+
+/* TASK 2: FOOTER CONTRAST */
+.site-footer { padding: 55px 6vw 0; background: var(--dark); color: #dce8df; }
+.footer-main { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 35px; padding-bottom: 40px; }
+.footer-brand .brand-name { color: var(--white); }
+.footer-brand .brand-name small { color: #aabbb0; }
+.footer-main > p { max-width: 260px; margin: 8px 0; color: #b7c6bc; }
+.footer-contact { font-size: .85rem; }
+.footer-contact > span { color: var(--accent); font-size: .7rem; font-weight: 800; letter-spacing: .15em; }
+.footer-contact p { margin: 5px 0; color: #c3d0c7; }
+.footer-bottom { max-width: 1180px; margin: 0 auto; padding: 18px 0; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.15); color: #aabbb0; font-size: .78rem; }
+.footer-bottom a { color: #f2c66e; text-decoration: none; }
+
+/* TASK 5: RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { padding-top: 72px; padding-bottom: 72px; }
+  .site-header { padding-left: 4vw; padding-right: 4vw; }
+  .nav-list > li > a { padding: 10px; }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 150px; }
+  .site-header { position: sticky; align-items: flex-start; flex-direction: column; gap: 8px; padding: 12px 5vw; }
+  .brand-mark { width: 38px; height: 38px; }
+  .nav-list { flex-wrap: wrap; gap: 2px; }
+  .nav-list > li > a { padding: 7px 9px; font-size: .8rem; }
+  /* On phones, submenu enters normal flow and pushes following content down. */
+  .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { display: block; }
+  .dropdown { position: static; min-width: 0; margin: 4px 0 5px; box-shadow: none; }
+  .hero { min-height: 66vh; }
+  .hero h1 { font-size: clamp(2.6rem, 13vw, 4rem); }
+  .hero-copy { font-size: .95rem; }
+  .about-layout { flex-direction: column; align-items: stretch; gap: 35px; }
+  .about-image-wrap > img { min-height: 240px; }
+  .product-grid { grid-template-columns: 1fr; }
+  .product-card > img { height: 205px; }
+  .card-body p { min-height: 0; }
+  .contact-form { padding: 22px 18px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-field { grid-column: auto; }
+  .radio-row { gap: 12px 20px; }
+  .footer-main { flex-direction: column; gap: 20px; }
+  .footer-bottom { flex-direction: column; gap: 7px; }
+}
+
+/* EXTRA FEATURE: subtle entrance animation for the hero heading. */
+@keyframes welcome-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-content { animation: welcome-rise .9s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
